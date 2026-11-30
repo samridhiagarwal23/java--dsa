@@ -1,0 +1,65 @@
+/* Node Structure
+class Node {
+    int data;
+    Node left;
+    Node right;
+
+    Node(int data) {
+        this.data = data;
+        left = null;
+        right = null;
+    }
+}
+*/
+
+class Solution {
+
+    int solve(Node root, int[] res) {
+
+        if (root == null) {
+            return 0;
+        }
+
+        // Leaf node
+        if (root.left == null && root.right == null) {
+            return root.data;
+        }
+
+        int leftSum = solve(root.left, res);
+        int rightSum = solve(root.right, res);
+
+        // Both children exist
+        if (root.left != null && root.right != null) {
+
+            res[0] = Math.max(res[0],
+                    leftSum + rightSum + root.data);
+
+            return Math.max(leftSum, rightSum) + root.data;
+        }
+
+        // Only left child exists
+        if (root.left != null) {
+            return leftSum + root.data;
+        }
+
+        // Only right child exists
+        return rightSum + root.data;
+    }
+
+    public int maxPathSum(Node root) {
+
+        if (root == null) {
+            return -1;
+        }
+
+        int[] res = {Integer.MIN_VALUE};
+
+        solve(root, res);
+
+        if (res[0] == Integer.MIN_VALUE) {
+            return -1;
+        }
+
+        return res[0];
+    }
+}
