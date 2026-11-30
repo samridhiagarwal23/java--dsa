@@ -1,0 +1,38 @@
+/* Definition for Node
+class Node {
+    int data;
+    Node left, right;
+
+    Node(int val) {
+        data = val;
+        left = right = null;
+    }
+}
+*/
+
+class Solution {
+     public boolean isSumTree(Node node) {
+        // code here
+        return solve(node)[1]==1;
+     }
+     private long[] solve (Node node){
+       
+        if(node==null){
+            return new long[]{0,1};
+        }
+        if(node.left==null && node.right==null){
+            return new long[]{node.data,1};
+        }
+        long[]left=solve(node.left);
+        long[]right=solve(node.right);
+        if(left[1]==0 ||right[1]==0){
+            return new long[]{0,0};
+        }
+        if(node.data==left[0]+right[0]){
+            long totalSum=node.data+left[0]+right[0];
+            return new long[]{totalSum,1};
+        }
+        return new long[]{0,0};
+     }
+     }
+        
