@@ -1,0 +1,40 @@
+/*Structure of binary tree Node
+class Node {
+    int data;
+    Node left;
+    Node right;
+    Node(int data) {
+        this.data = data;
+        left = right = null;
+    }
+};*/
+
+class Solution {
+    class TreeInfo{
+        int diameter;
+        int height;
+        TreeInfo(int diameter,int height){
+            this.diameter=diameter;
+            this.height=height;
+        }
+    }
+    private TreeInfo solve(Node root){
+        if(root==null){
+            return new TreeInfo(0,0);
+        }
+ 
+    TreeInfo left=solve(root.left);
+    TreeInfo right=solve(root.right);
+        int myHeight=Math.max(left.height,right.height)+1;
+        int diameter1=left.diameter;
+        int diameter2=right.diameter;
+        int diameter3=left.height+right.height;
+        int mydiameter=Math.max(Math.max(diameter1,diameter2),diameter3);
+        return new TreeInfo(mydiameter,myHeight);
+        // code here
+        
+    }
+    public int diameter(Node root) {
+    return solve(root).diameter;
+}
+}
