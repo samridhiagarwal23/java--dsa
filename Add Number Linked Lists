@@ -1,0 +1,54 @@
+class Solution {
+
+    Node reverse(Node head) {
+
+Node prev = null;
+        Node curr = head;
+
+        while (curr != null) {
+            Node nextNode = curr.next;
+            curr.next = prev;
+            prev = curr;
+            curr = nextNode;
+        }
+
+        return prev;
+    }
+
+    public Node addTwoLists(Node head1, Node head2) {
+
+        head1 = reverse(head1);
+        head2 = reverse(head2);
+
+        Node dummy = new Node(0);
+        Node temp = dummy;
+        int carry = 0;
+
+        while (head1 != null || head2 != null || carry != 0) {
+
+            int a = (head1 != null) ? head1.data : 0;
+            int b = (head2 != null) ? head2.data : 0;
+
+            int sum = a + b + carry;
+            carry = sum / 10;
+
+            temp.next = new Node(sum % 10);
+            temp = temp.next;
+
+            if (head1 != null)
+                head1 = head1.next;
+
+            if (head2 != null)
+                head2 = head2.next;
+        }
+
+        Node result = reverse(dummy.next);
+
+        // Remove leading zeros
+        while (result != null && result.data == 0 && result.next != null) {
+            result = result.next;
+        }
+
+        return result;
+    }
+}
