@@ -1,0 +1,32 @@
+/* Node Structure
+class Node {
+    int data;
+    Node next;
+    Node(int key) {
+        data = key;
+        next = null;
+    }
+} 
+*/
+class Solution {
+    int multiplyTwoLists(Node first, Node second) {
+        // Code here
+            long mod = 1000000007;
+long num1=0;
+long num2=0;
+Node curr1=first;
+while(curr1!=null){
+    num1 = (num1 * 10 + curr1.data) % mod;
+
+                curr1 = curr1.next;
+            }
+            Node curr2=second;
+            while(curr2!=null){
+                num2=(num2 *10 + curr2.data)%mod;
+                curr2=curr2.next;
+            }
+            long result = (num1 * num2) % mod;
+
+                    return (int) result;
+                }
+            }
