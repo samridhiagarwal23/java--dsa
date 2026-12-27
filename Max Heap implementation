@@ -1,0 +1,71 @@
+class maxHeap {
+    int[] a;
+    int n;
+    int capacity;
+
+    public maxHeap() {
+        capacity = 100000;
+        a = new int[capacity + 1];
+        n = 0;
+    }
+
+    public void push(int x) {
+        if (n == capacity) return;
+
+        n++;
+        a[n] = x;
+
+        int i = n;
+
+        while (i > 1) {
+            int parent = i / 2;
+
+            if (a[parent] < a[i]) {
+                int temp = a[parent];
+                a[parent] = a[i];
+                a[i] = temp;
+                i = parent;
+            } else {
+                break;
+            }
+        }
+    }
+
+    public void pop() {
+        if (n == 0) return;
+
+        a[1] = a[n];
+        n--;
+
+        int i = 1;
+
+        while (2 * i <= n) {
+            int left = 2 * i;
+            int right = 2 * i + 1;
+
+            int larger = left;
+
+            if (right <= n && a[right] > a[left]) {
+                larger = right;
+            }
+
+            if (a[i] < a[larger]) {
+                int temp = a[i];
+                a[i] = a[larger];
+                a[larger] = temp;
+                i = larger;
+            } else {
+                break;
+            }
+        }
+    }
+
+    public int peek() {
+        if (n == 0) return -1;
+        return a[1];
+    }
+
+    public int size() {
+        return n;
+    }
+}
