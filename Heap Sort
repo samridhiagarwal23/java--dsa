@@ -1,0 +1,45 @@
+class Solution {
+    public void heapSort(int arr[]) {
+        // code here
+        int n=arr.length;
+        for(int i=0;i<n;i++){
+            int j=i;
+            while(j>0){
+                int parent=(j-1)/2;
+                if(arr[j]>arr[parent]){
+                    int temp=arr[j];
+                    arr[j]=arr[parent];
+                    arr[parent]=temp;
+                    j=parent;
+                }
+                else{
+                    break;
+                }
+            }
+        }
+        for(int i=n-1;i>0;i--){
+            int temp=arr[0];
+            arr[0]=arr[i];
+            arr[i]=temp;
+            int j=0;
+            int size=i;
+            while(2*j+1<size){
+                int left=2*j+1;
+                int right=2*j+2;
+                int largest=left;
+                if(right<size && arr[right]>arr[left]){
+                    largest=right;
+                }
+                if(arr[j]<arr[largest]){
+                    temp=arr[j];
+                    arr[j]=arr[largest];
+                    arr[largest]=temp;
+                    j=largest;
+                }
+                else{ 
+                    break;
+            }
+        }
+        }
+    }
+}
