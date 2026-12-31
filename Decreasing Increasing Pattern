@@ -1,0 +1,17 @@
+class Solution {
+    public ArrayList<Integer> pattern(int n) {
+        // code here
+        ArrayList<Integer> ans = new ArrayList<>();
+        solve(n,ans);
+        return ans;
+        }
+        private void solve(int n, ArrayList<Integer> ans){
+        if(n<=0){
+            ans.add(n);
+            return;
+        }
+        ans.add(n);
+        solve(n - 5, ans);
+                ans.add(n);
+        }
+}
